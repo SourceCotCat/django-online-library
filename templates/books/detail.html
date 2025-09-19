@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+    {{ book.title }}
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>{{ book.title }}</h1>
+    <p><strong>Автор:</strong> {{ book.author }}</p>
+    <p><strong>Дата публикации:</strong> {{ book.pub_date }}</p>
+
+    <div class="pagination justify-content-center mt-4">
+        {% if prev_date %}
+            <a class="btn btn-primary"
+               href="{% url 'books:books_by_date' prev_date|date:'Y-m-d' %}">
+               ← {{ prev_date }}
+            </a>
+        {% endif %}
+        {% if next_date %}
+            <a class="btn btn-primary"
+               href="{% url 'books:books_by_date' next_date|date:'Y-m-d' %}">
+               {{ next_date }} →
+            </a>
+        {% endif %}
+    </div>
+
+    <a href="{% url 'books:books_list' %}" class="btn btn-secondary mt-3">← Назад в каталог</a>
+</div>
+{% endblock %}
